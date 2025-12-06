@@ -1,0 +1,6 @@
+<h1>{{ post.title }}</h1>
+<p>{{ post.content }}</p>
+
+<a href="{% url 'Post_edit' post.slug %}">Edit</a>
+<a href="{% url 'Post_delete' post.slug %}">Delete</a>
+<a href="{% url 'Post_list' %}">Back to all posts</a>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Posts</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        .post { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ccc; }
+        a { text-decoration: none; color: #0066cc; }
+        a:hover { text-decoration: underline; }
+        .date { color: #888; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h1>All Blog Posts</h1>
+    {% for post in posts %}
+        <div class="post">
+            <h2><a href="{{ post.slug }}/">{{ post.title }}</a></h2>
+            <p class="date">By {{ post.created_by.username }} | {{ post.created_at|date:"F j, Y" }}</p>
+            <p>{{ post.content|truncatewords:30 }}</p>
+            <a href="{{ post.slug }}/">Read more...</a>
+        </div>
+    {% empty %}
+        <p>No posts available.</p>
+    {% endfor %}
+</body>
+</html>
